@@ -2,11 +2,13 @@
 [CmdletBinding()]
 param(
     [string]$Tools = 'registry-tools',
-    [string]$Registry = (Split-Path -Parent $PSScriptRoot),
+    [string]$Registry,
     [string]$CommunityBase
 )
 
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell 5 initializes PSScriptRoot after binding parameters with -File.
+if (!$Registry) { $Registry = Split-Path -Parent $PSScriptRoot }
 $deny = Get-Content -LiteralPath (Join-Path $Registry 'denylist.json') -Raw | ConvertFrom-Json
 $entries = Get-ChildItem -LiteralPath (Join-Path $Registry 'mods') -Filter '*.json' -File
 foreach ($entry in $entries) {
