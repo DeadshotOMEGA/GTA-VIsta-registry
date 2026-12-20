@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "generated": "2026-12-20T19:15:07Z",
+  "builds": [
+    {
+      "id": "larpcity",
+      "name": "LarpCity",
+      "exe": [
+        "larp.exe"
+      ],
+      "mods_dirs": [
+        "{exe}/mods",
+        "{root}/mods",
+        "{localappdata}/larp/mods"
+      ],
+      "family": "larp",
+      "processes": [
+        "larp.exe",
+        "larp-znver5.exe"
+      ],
+      "play": {
+        "kind": "file",
+        "path": "{root}/larp-launcher.exe"
+      },
+      "detect": {
+        "files_near_exe": [],
+        "repo": "larpcity/larp"
+      },
+      "no_mods_env": "LARP_NO_MODS"
+    },
+    {
+      "id": "larp-more-better",
+      "name": "larp-more-better",
+      "exe": [
+        "larp.exe"
+      ],
+      "mods_dirs": [
+        "{exe}/mods",
+        "{root}/mods"
+      ],
+      "family": "larp",
+      "processes": [
+        "larp.exe",
+        "larp-znver5.exe"
+      ],
+      "play": {
+        "kind": "file",
+        "path": "{root}/larp-launcher.exe"
+      },
+      "detect": {
+        "files_near_exe": [
+          "../larp-launcher.exe"
+        ]
+      },
+      "no_mods_env": "LARP_NO_MODS"
+    },
+    {
+      "id": "vodka",
+      "name": "VODKA",
+      "exe": [
+        "vodka.exe"
+      ],
+      "mods_dirs": [
+        "{exe}/mods"
+      ],
+      "family": "larp",
+      "processes": [
+        "vodka.exe",
+        "vodka-launcher.exe"
+      ],
+      "play": {
+        "kind": "file",
+        "path": "{exe}/vodka-launcher.exe"
+      },
+      "no_mods_env": "LARP_NO_MODS"
+    },
+    {
+      "id": "clancy",
+      "name": "Clancy",
+      "exe": [
+        "clancy.exe"
+      ],
+      "mods_dirs": [
+        "{exe}/mods",
+        "{root}/mods",
+        "{localappdata}/clancy/mods"
+      ],
+      "processes": [
+        "clancy.exe"
+      ],
+      "no_mods_env": "CLANCY_NO_MODS"
+    },
+    {
+      "id": "darner",
+      "name": "Darner",
+      "exe": [
+        "darner.exe"
+      ],
+      "mods_dirs": [
+        "{localappdata}/darner/mods",
+        "{exe}/mods"
+      ],
+      "family": "victory",
+      "processes": [
+        "darner.exe"
+      ],
+      "exe_files": false,
+      "no_mods_env": "DARNER_NO_MODS"
+    },
+    {
+      "id": "victory",
+      "name": "VIctory",
+      "exe": [
+        "victory.exe"
+      ],
+      "mods_dirs": [
+        "{localappdata}/victory/mods"
+      ],
+      "family": "victory",
+      "processes": [
+        "victory.exe"
+      ],
+      "exe_files": false
+    },
+    {
+      "id": "victory-bogdy",
+      "name": "VIctory Bogdy",
+      "exe": [
+        "victory-amd.exe"
+      ],
+      "mods_dirs": [
+        "{exe}/mods"
+      ],
+      "family": "victory",
+      "processes": [
+        "victory-amd.exe"
+      ],
+      "play": {
+        "kind": "file",
+        "path": "{exe}/PLAY.cmd"
+      },
+      "no_mods_env": "BOGDY_NO_MODS"
+    }
+  ],
+  "mods": []
+}
