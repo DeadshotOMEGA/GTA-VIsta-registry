@@ -1,0 +1,30 @@
+name: Suggest a mod
+description: Propose a single mod for the GTA VIsta catalog
+title: "[Mod] "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Author's project URL
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release URL and version
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Link to the license or author's terms
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What does the mod do?
+      description: Mention dependencies, known conflicts, installation steps and the builds you actually tested.
+    validations:
+      required: true

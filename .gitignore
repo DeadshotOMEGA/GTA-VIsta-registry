@@ -1,0 +1,7 @@
+*.key
+*.pem
+.env
+.env.*
+dist/
+/index.json
+/index.json.sig

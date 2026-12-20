@@ -1,0 +1,38 @@
+name: Validate registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned registry tools
+        run: |
+          rustup update stable --no-self-update
+          cargo +stable install --locked --git https://github.com/CrumbleCode/aVIary --rev 663fe343a5d482c2594e2d818fec9162c1e16b68 registry-tools
+      - name: Check metadata and downloadable files
+        shell: pwsh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          if ($env:BASE_SHA -and $env:ASSOCIATION -notin @('OWNER', 'MEMBER', 'COLLABORATOR')) {
+            ./scripts/validate.ps1 -CommunityBase $env:BASE_SHA
+          } else {
+            ./scripts/validate.ps1
+          }
+      - name: Build unsigned test index
+        run: registry-tools build-index . --out "$RUNNER_TEMP/dist"

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# A signature covers the exact bytes that were published.
+index.json -text
+index.json.sig -text
