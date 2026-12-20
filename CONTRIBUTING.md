@@ -15,7 +15,7 @@ Community submissions may only place switchable files. Curators review special o
 
 ## Validate locally
 
-Build the validator from the [GTA VIsta source](https://github.com/DeadshotOMEGA/GTA-VIsta) with stable Rust. The following commands assume a sibling application checkout named `GTA VIsta` and a Windows PowerShell session in this repository.
+Build the validator from the [GTA VIsta source](https://github.com/DeadshotOMEGA/GTA-VIsta) with stable Rust. To reproduce CI, use the app revision pinned in the [validation workflow](.github/workflows/validate.yml). The following commands assume a sibling application checkout named `GTA VIsta` and a Windows PowerShell session in this repository.
 
 ```powershell
 cargo build --locked --manifest-path '..\GTA VIsta\Cargo.toml' -p registry-tools
@@ -48,5 +48,7 @@ Invoke-WebRequest "$base/index.json" -UseBasicParsing -OutFile $index
 Invoke-WebRequest "$base/index.json.sig" -UseBasicParsing -OutFile "$index.sig"
 & $tool verify $index --public-key (Get-Content .\registry.pub -Raw).Trim()
 ```
+
+The app also reads from GitHub’s [Contents API](https://api.github.com/repos/DeadshotOMEGA/GTA-VIsta-registry/contents/index.json?ref=published) when the raw endpoint is unavailable. Request both `index.json` and `index.json.sig` with `?ref=published` and the `Accept: application/vnd.github.raw` header to verify those same bytes.
 
 If verification fails, keep the last verified index available and investigate the mismatch before publishing another pair. For a rollback, revert the affected metadata on `main` through review and publish the corrected commit.

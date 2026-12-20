@@ -22,7 +22,7 @@ jobs:
       - name: Install pinned registry tools
         run: |
           rustup update stable --no-self-update
-          cargo +stable install --locked --git https://github.com/CrumbleCode/aVIary --rev 663fe343a5d482c2594e2d818fec9162c1e16b68 registry-tools
+          cargo +stable install --locked --git https://github.com/DeadshotOMEGA/GTA-VIsta --rev 2b1d5f7fec8709a81e15b55b3308f4f84e6148bc registry-tools
       - name: Check metadata and downloadable files
         shell: pwsh
         env:
